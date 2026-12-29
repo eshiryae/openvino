@@ -233,7 +233,8 @@ struct LLMVariantSwitchTestAccess {
         s::write(os, compiled->m_longrope_context_limit);
         s::write(os, compiled->m_is_whisper);
         s::write(os, compiled->m_eos_token_id);
-        s::write(os, compiled->m_decomposed_sdpa_size);
+        size_t legacy_decomposed_sdpa_size = 0;
+        s::write(os, legacy_decomposed_sdpa_size);
         s::write(os, compiled->m_is_eagle);
         s::write(os, compiled->m_is_embedding);
         s::write(os, compiled->m_is_block_kv_cache);

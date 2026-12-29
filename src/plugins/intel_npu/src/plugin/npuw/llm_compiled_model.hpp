@@ -184,7 +184,6 @@ protected:
 
     bool m_is_whisper = false;
     uint64_t m_eos_token_id = 0;
-    size_t m_decomposed_sdpa_size = 0;
 
     bool m_is_embedding = false;
     // True when the model expects additive attention_mask in [B, 1, Q, K] float layout.

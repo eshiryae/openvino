@@ -129,8 +129,7 @@ TEST_P(PrepareWhisperModelTest, PrefillPreparationHandlesFusedAndDecomposedCross
 
     WhisperConfig cfg;
     ASSERT_TRUE(ov::npuw::util::PrepareWhisperPrefillModel(128,
-                                                           static_cast<uint32_t>(cfg.max_source_positions),
-                                                           false /*decompose_sdpa*/)
+                                                           static_cast<uint32_t>(cfg.max_source_positions))
                     .run_on_model(model));
 
     EXPECT_TRUE(has_input_name(model, "attention_mask"));
@@ -157,8 +156,7 @@ TEST(PrepareWhisperModelTest, PrefillPreservesGenAIExposedScoreOutputs) {
 
     WhisperConfig cfg;
     ASSERT_TRUE(ov::npuw::util::PrepareWhisperPrefillModel(128,
-                                                           static_cast<uint32_t>(cfg.max_source_positions),
-                                                           false /*decompose_sdpa*/)
+                                                           static_cast<uint32_t>(cfg.max_source_positions))
                     .run_on_model(model));
     ov::npuw::util::normalize_whisper_attention_output_names(model);
 
